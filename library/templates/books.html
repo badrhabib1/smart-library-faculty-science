@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ t('books_title') }}{% endblock %}
+{% block content %}
+<h1>{{ t('books_title') }}</h1>
+
+<form method="get" class="filters" data-loading>
+  <div class="search-form">
+    <input type="search" name="q" value="{{ query }}" placeholder="{{ t('search_placeholder') }}" aria-label="{{ t('search_btn') }}" maxlength="200">
+    <button type="submit">{{ t('search_btn') }}</button>
+  </div>
+  <div class="filter-row">
+    <label>{{ t('filter_category') }}
+      <select name="category">
+        <option value="">{{ t('filter_all') }}</option>
+        {% for c in categories %}<option value="{{ c }}" {{ 'selected' if c == category }}>{{ category_label(c) }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>{{ t('filter_avail') }}
+      <select name="available">
+        <option value="">{{ t('avail_any') }}</option>
+        <option value="1" {{ 'selected' if available == '1' }}>{{ t('avail_yes') }}</option>
+        <option value="0" {{ 'selected' if available == '0' }}>{{ t('avail_no') }}</option>
+      </select>
+    </label>
+    <label>{{ t('search_mode') }}
+      <select name="mode">
+        <option value="smart" {{ 'selected' if mode == 'smart' }}>{{ t('mode_smart') }}</option>
+        <option value="keyword" {{ 'selected' if mode == 'keyword' }}>{{ t('mode_keyword') }}</option>
+      </select>
+    </label>
+    <a class="button secondary" href="{{ url_for('main.books') }}">{{ t('clear_filters') }}</a>
+  </div>
+</form>
+
+<p class="muted result-info">
+  {% if query %}{{ t('results_for', n=items|length, q=query) }}{% else %}{{ t('results_count', n=items|length) }}{% endif %}
+  · {{ t('method_' ~ method) }}
+</p>
+{% if semantic_unavailable %}<div class="flash info">{{ t('semantic_unavailable') }}</div>{% endif %}
+
+{% if items %}
+  {% include "_book_cards.html" %}
+{% else %}
+  <p class="empty">{{ t('no_results') }}</p>
+{% endif %}
+{% endblock %}

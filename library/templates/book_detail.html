@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ book["title"] }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.books') }}">← {{ t('back') }}</a></p>
+<article class="detail">
+  <h1>{{ book["title"] }}</h1>
+  <p class="lead">{{ book["author"] }}</p>
+  <p class="tags">
+    <span class="tag">{{ category_label(book["category"]) }}</span>
+    {% if book["available"] %}<span class="tag ok">{{ t('available') }}</span>{% else %}<span class="tag no">{{ t('borrowed') }}</span>{% endif %}
+  </p>
+  <p>{{ book["description"] }}</p>
+  <div class="locator">
+    <h2>{{ t('where_to_find') }}</h2>
+    <p class="locator-main">{{ section_label(book["library_section"]) }}</p>
+    <p class="locator-shelf">{{ t('shelf') }} <strong>{{ book["shelf_number"] }}</strong></p>
+  </div>
+  <dl class="facts">
+    <dt>{{ t('subject') }}</dt><dd>{{ book["subject"] }}</dd>
+    <dt>{{ t('year') }}</dt><dd>{{ book["publication_year"] or "-" }}</dd>
+    <dt>{{ t('keywords') }}</dt><dd>{{ book["keywords"] or "-" }}</dd>
+  </dl>
+</article>
+{% endblock %}

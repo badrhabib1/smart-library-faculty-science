@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}{{ t('site_name') }}{% endblock %} | {{ t('site_tagline') }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ t('skip') }}</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('main.index') }}" aria-label="{{ t('site_name') }} - {{ t('site_tagline') }}">
+        <img class="brand-logo" src="{{ url_for('static', filename='img/faculty-science-logo.webp') }}" alt="{{ t('faculty_logo_alt') }}">
+        <span class="brand-copy"><strong>{{ t('site_name') }}</strong><small>{{ t('site_tagline') }}</small><small class="brand-faculty">{{ t('faculty_name') }}</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">{{ t('nav_menu') }}</button>
+      <nav id="site-nav" class="site-nav">
+        <a href="{{ url_for('main.index') }}">{{ t('nav_home') }}</a>
+        <a href="{{ url_for('main.books') }}">{{ t('nav_books') }}</a>
+        <a href="{{ url_for('main.assistant') }}">{{ t('nav_chat') }}</a>
+        <a href="{{ url_for('main.pdf_page') }}">{{ t('nav_pdf') }}</a>
+        {% if session.get('admin_id') %}
+          <a href="{{ url_for('admin.dashboard') }}">{{ t('nav_admin') }}</a>
+        {% endif %}
+        <a class="lang-switch" href="{{ url_for('main.set_language', code='ar' if lang == 'en' else 'en', next=request.full_path.rstrip('?')) }}"
+           hreflang="{{ 'ar' if lang == 'en' else 'en' }}">{{ t('other_language') }}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}" role="status">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>{{ t('footer_text') }}</p>
+      <p class="muted">{{ t('footer_demo') }}</p>
+      <div class="footer-links">
+        {% if session.get('admin_id') %}
+          <form method="post" action="{{ url_for('auth.logout') }}" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="link-button">{{ t('nav_logout') }}</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}">{{ t('nav_login') }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/json" id="i18n-data">{{ js_strings|tojson }}</script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

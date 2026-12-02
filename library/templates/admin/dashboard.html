@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin_title') }}{% endblock %}
+{% block content %}
+<div class="section-head">
+  <h1>{{ t('admin_title') }}</h1>
+  <a class="button" href="{{ url_for('admin.new_book') }}">{{ t('add_book') }}</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><strong>{{ stats.total }}</strong><span>{{ t('total_books') }}</span></div>
+  <div class="stat"><strong>{{ stats.available }}</strong><span>{{ t('available_books') }}</span></div>
+  <div class="stat"><strong>{{ stats.borrowed }}</strong><span>{{ t('borrowed_books') }}</span></div>
+</div>
+<p class="muted">{{ t('by_category') }}:
+  {% for row in stats.by_category %}<span class="tag">{{ category_label(row['category']) }}: {{ row['n'] }}</span> {% endfor %}
+</p>
+
+<form method="get" class="search-form">
+  <input type="search" name="q" value="{{ q }}" placeholder="{{ t('admin_search') }}" aria-label="{{ t('admin_search') }}" maxlength="100">
+  <button type="submit">{{ t('search_btn') }}</button>
+</form>
+
+<div class="table-wrap">
+<table class="admin-table">
+  <thead><tr>
+    <th>{{ t('f_title') }}</th><th>{{ t('f_author') }}</th><th>{{ t('f_category') }}</th>
+    <th>{{ t('f_available') }}</th><th>{{ t('location') }}</th><th>{{ t('actions') }}</th>
+  </tr></thead>
+  <tbody>
+  {% for b in books %}
+    <tr>
+      <td><a href="{{ url_for('main.book_detail', book_id=b['id']) }}">{{ b['title'] }}</a></td>
+      <td>{{ b['author'] }}</td>
+      <td>{{ category_label(b['category']) }}</td>
+      <td>{% if b['available'] %}<span class="tag ok">{{ t('available') }}</span>{% else %}<span class="tag no">{{ t('borrowed') }}</span>{% endif %}</td>
+      <td>{{ b['shelf_number'] }}</td>
+      <td class="row-actions">
+        <a href="{{ url_for('admin.edit_book', book_id=b['id']) }}">{{ t('edit') }}</a>
+        <form method="post" action="{{ url_for('admin.delete_book', book_id=b['id']) }}" class="inline-form" data-confirm="{{ t('confirm_delete') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="link-button danger">{{ t('delete') }}</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

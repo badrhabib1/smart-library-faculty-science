@@ -1,0 +1,24 @@
+{# Expects `items`: a list of {"book": row, "score": float|None} #}
+<div class="grid">
+  {% for item in items %}
+  {% set book = item.book %}
+  <article class="card book-card">
+    <h3><a href="{{ url_for('main.book_detail', book_id=book['id']) }}">{{ book["title"] }}</a></h3>
+    <p class="muted">{{ book["author"] }}</p>
+    <p class="desc">{{ book["description"] }}</p>
+    <p class="tags">
+      <span class="tag">{{ category_label(book["category"]) }}</span>
+      {% if book["available"] %}<span class="tag ok">{{ t('available') }}</span>
+      {% else %}<span class="tag no">{{ t('borrowed') }}</span>{% endif %}
+    </p>
+    <p class="location"><span aria-hidden="true">📍</span> {{ section_label(book["library_section"]) }} · {{ t('shelf') }} <strong>{{ book["shelf_number"] }}</strong></p>
+    {% if item.score is not none %}
+    <p class="relevance" title="{{ t('relevance') }}">
+      <label>{{ t('relevance') }}: {{ (item.score * 100)|round|int }}%
+        <progress max="100" value="{{ (item.score * 100)|round|int }}"></progress>
+      </label>
+    </p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>

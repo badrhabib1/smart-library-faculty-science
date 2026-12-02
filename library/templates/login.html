@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ t('login_title') }}{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>{{ t('login_title') }}</h1>
+  {% if no_admin %}<div class="flash info">{{ t('no_admin_hint') }}</div>{% endif %}
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>{{ t('username') }}<input type="text" name="username" autocomplete="username" required maxlength="100"></label>
+    <label>{{ t('password') }}<input type="password" name="password" autocomplete="current-password" required maxlength="200"></label>
+    <button type="submit">{{ t('login_btn') }}</button>
+  </form>
+</section>
+{% endblock %}

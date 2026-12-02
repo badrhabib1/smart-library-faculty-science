@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ t('edit_book') if book else t('add_book') }}{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>{{ t('edit_book') if book else t('add_book') }}</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% macro field(name, label, kind='text', maxlength=200) %}
+      <label>{{ label }}
+        {% if kind == 'textarea' %}
+          <textarea name="{{ name }}" rows="4" maxlength="{{ maxlength }}" {{ 'aria-invalid="true"'|safe if errors.get(name) }}>{{ values.get(name) or '' }}</textarea>
+        {% else %}
+          <input type="{{ kind }}" name="{{ name }}" value="{{ values.get(name) if values.get(name) is not none else '' }}" maxlength="{{ maxlength }}" {{ 'aria-invalid="true"'|safe if errors.get(name) }}>
+        {% endif %}
+        {% if errors.get(name) %}<span class="field-error">{{ t(errors[name]) }}</span>{% endif %}
+      </label>
+    {% endmacro %}
+    {{ field('title', t('f_title')) }}
+    {{ field('author', t('f_author')) }}
+    {{ field('description', t('f_description'), 'textarea', 2000) }}
+    {{ field('category', t('f_category'), maxlength=100) }}
+    {{ field('subject', t('f_subject'), maxlength=100) }}
+    {{ field('publication_year', t('f_year'), 'number', 4) }}
+    <label>{{ t('f_available') }}
+      <select name="available">
+        <option value="1" {{ 'selected' if values.get('available') in (1, '1') }}>{{ t('available') }}</option>
+        <option value="0" {{ 'selected' if values.get('available') in (0, '0') }}>{{ t('borrowed') }}</option>
+      </select>
+    </label>
+    {{ field('library_section', t('f_section'), maxlength=100) }}
+    {{ field('shelf_number', t('f_shelf'), maxlength=20) }}
+    {{ field('keywords', t('f_keywords'), maxlength=500) }}
+    <div class="form-actions">
+      <button type="submit">{{ t('save') }}</button>
+      <a class="button secondary" href="{{ url_for('admin.dashboard') }}">{{ t('cancel') }}</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

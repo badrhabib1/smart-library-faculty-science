@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ t('chat_title') }}{% endblock %}
+{% block content %}
+<h1>{{ t('chat_title') }}</h1>
+<p class="muted">{{ t('chat_intro') }}</p>
+<p class="status-badge {{ 'on' if status.gemini else 'off' }}">{{ t('status_gemini') if status.gemini else t('status_fallback') }}</p>
+
+<section class="chat" aria-label="{{ t('chat_title') }}">
+  <div id="chat-log" class="chat-log" aria-live="polite">
+    <div id="chat-empty" class="chat-empty">
+      <p>{{ t('chat_empty') }}</p>
+      {% for key in ['chat_example1', 'chat_example2', 'chat_example3', 'chat_example4'] %}
+        <button type="button" class="chip example-btn">{{ t(key) }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <p id="chat-error" class="form-error" role="alert" hidden></p>
+  <p id="chat-loading" class="loading" hidden><span class="dots" aria-hidden="true"></span> {{ t('thinking') }}</p>
+  <form id="chat-form" class="chat-form" autocomplete="off">
+    <input id="chat-input" type="text" maxlength="1000" placeholder="{{ t('chat_placeholder') }}" aria-label="{{ t('chat_placeholder') }}" required>
+    <button id="chat-send" type="submit">{{ t('send') }}</button>
+    <button id="chat-new" type="button" class="secondary">{{ t('new_chat') }}</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/chat.js') }}"></script>{% endblock %}

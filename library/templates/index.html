@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>{{ t('hero_title') }}</h1>
+  <p class="lead">{{ t('hero_sub') }}</p>
+  <form action="{{ url_for('main.books') }}" method="get" class="search-form" data-loading>
+    <input type="search" name="q" placeholder="{{ t('search_placeholder') }}" aria-label="{{ t('search_btn') }}" maxlength="200">
+    <button type="submit">{{ t('search_btn') }}</button>
+  </form>
+  <p class="examples muted">{{ t('try_examples') }}
+    {% for key in ['ex1', 'ex2', 'ex3'] %}
+      <a class="chip" href="{{ url_for('main.books', q=t(key)) }}">{{ t(key) }}</a>
+    {% endfor %}
+  </p>
+</section>
+
+<section class="assistant-intro">
+  <div>
+    <h2>{{ t('assistant_title') }}</h2>
+    <p>{{ t('assistant_text') }}</p>
+  </div>
+  <div class="cta-group">
+    <a class="button" href="{{ url_for('main.assistant') }}">{{ t('assistant_cta') }}</a>
+    <a class="button secondary" href="{{ url_for('main.pdf_page') }}">{{ t('pdf_cta') }}</a>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>{{ t('recommended') }}</h2>
+    <a href="{{ url_for('main.books') }}">{{ t('view_all') }}</a>
+  </div>
+  {% include "_book_cards.html" %}
+</section>
+
+<section>
+  <h2>{{ t('services_title') }}</h2>
+  <div class="grid services">
+    {% for n in [1, 2, 3, 4] %}
+    <div class="service">
+      <h3>{{ t('svc%d_t' % n) }}</h3>
+      <p>{{ t('svc%d_d' % n) }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

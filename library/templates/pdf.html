@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ t('pdf_title') }}{% endblock %}
+{% block content %}
+<h1>{{ t('pdf_title') }}</h1>
+<p class="muted">{{ t('pdf_intro', mb=max_mb) }}</p>
+<p class="status-badge {{ 'on' if status.gemini else 'off' }}">{{ t('status_gemini') if status.gemini else t('status_fallback') }}</p>
+
+<section class="pdf-layout">
+  <div class="panel">
+    <form id="pdf-upload-form" enctype="multipart/form-data">
+      <label for="pdf-file">{{ t('choose_file') }}</label>
+      <input id="pdf-file" type="file" accept="application/pdf,.pdf" required>
+      <button id="pdf-upload-btn" type="submit">{{ t('upload') }}</button>
+    </form>
+    <p id="pdf-upload-msg" class="muted" role="status"></p>
+    <p id="pdf-warning" class="flash info" hidden></p>
+
+    <h2>{{ t('your_docs') }}</h2>
+    <ul id="doc-list" class="doc-list">
+      {% for d in docs %}
+      <li data-id="{{ d['id'] }}" data-pages="{{ d['pages'] }}">
+        <label><input type="radio" name="doc" value="{{ d['id'] }}" {{ 'checked' if loop.last }}> <span class="doc-name">{{ d['filename'] }}</span></label>
+        <button type="button" class="link-button doc-delete">{{ t('delete') }}</button>
+      </li>
+      {% endfor %}
+    </ul>
+    <p id="no-docs" class="muted" {{ 'hidden' if docs }}>{{ t('no_docs') }}</p>
+  </div>
+
+  <div class="panel">
+    <form id="pdf-ask-form" class="chat-form" autocomplete="off">
+      <input id="pdf-question" type="text" maxlength="1000" placeholder="{{ t('ask_placeholder') }}" aria-label="{{ t('ask_placeholder') }}" required>
+      <button type="submit">{{ t('ask') }}</button>
+      <button id="pdf-summarize" type="button" class="secondary">{{ t('summarize') }}</button>
+    </form>
+    <p id="pdf-error" class="form-error" role="alert" hidden></p>
+    <p id="pdf-loading" class="loading" hidden><span class="dots" aria-hidden="true"></span> {{ t('thinking') }}</p>
+    <div id="pdf-answer" class="answer" hidden></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pdf.js') }}"></script>{% endblock %}

@@ -1,0 +1,28 @@
+venv/
+.env
+instance/
+uploads/*
+!uploads/.gitkeep
+__pycache__/
+*.pyc
+
+# Environment secrets
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python test and cache files
+.pytest_cache/
+*.log
+
+# Gemini test files
+gemini-test.json
+gemini-generate-test.json
+gemini-interactions-test.json
+
+docs/sample.pdf
+library/static/img/faculty-science-logo.webp

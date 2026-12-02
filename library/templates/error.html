@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ status }}{% endblock %}
+{% block content %}
+<section class="narrow center">
+  <h1>{{ t(title_key) }}</h1>
+  <p>{{ t(desc_key) }}</p>
+  <p><a class="button" href="{{ url_for('main.index') }}">{{ t('go_home') }}</a></p>
+</section>
+{% endblock %}
